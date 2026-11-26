@@ -250,16 +250,26 @@
         ('partner-facilitat.png', 'Facilitat', 'partner-logo--boost-lg'),
         ('partner-tatiana.png', 'Tatiana Braga', 'partner-logo--boost-lg'),
         ('partner-vivaz.png', 'Vivaz', 'partner-logo--boost'),
-        ('partner-abyta.jpg', 'Abyta', '')
+        ('partner-abyta.jpg', 'Abyta', ''),
+        ('partner-unita.jpg', 'Unità Engenharia', ''),
+        ('partner-kazzas.jpg', 'Kazzas', 'partner-logo--boost')
       ] %}
-      <div class="partner-grid">
-        {% for file, name, logo_class in partners %}
-        <div class="partner-cell" data-reveal="up" data-delay="{{ loop.index0 * 50 }}">
-          <div class="partner-logo-slot">
-            <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" title="{{ name }}" class="partner-logo {{ logo_class }}" loading="lazy">
+      <div class="partner-marquee" data-reveal="up">
+        <div class="partner-marquee__viewport">
+          <div class="partner-marquee__track">
+            {% for copy in [1, 2] %}
+            <div class="partner-marquee__group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+              {% for file, name, logo_class in partners %}
+              <div class="partner-marquee__cell">
+                <div class="partner-logo-slot">
+                  <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" title="{{ name }}" class="partner-logo {{ logo_class }}" loading="lazy" decoding="async">
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            {% endfor %}
           </div>
         </div>
-        {% endfor %}
       </div>
 
       <!-- Trabalho -->
