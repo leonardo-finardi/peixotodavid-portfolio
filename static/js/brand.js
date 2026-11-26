@@ -168,7 +168,10 @@
       if (!form.reportValidity()) return;
 
       var data = new FormData(form);
-      var body = [
+      var nome = data.get("nome") || "Site Peixoto David";
+      var text = [
+        "Solicitação de proposta — " + nome,
+        "",
         "Nome: " + (data.get("nome") || ""),
         "Empresa: " + (data.get("empresa") || "—"),
         "E-mail: " + (data.get("email") || ""),
@@ -177,9 +180,8 @@
         "Mensagem:",
         (data.get("mensagem") || "—")
       ].join("\n");
-      var subject = "Solicitação de proposta — " + (data.get("nome") || "Site Peixoto David");
-      var url = "mailto:peixotodavid.arq@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      window.location.href = url;
+      var url = "https://wa.me/5511995576565?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener,noreferrer");
 
       form.hidden = true;
       if (success) success.hidden = false;

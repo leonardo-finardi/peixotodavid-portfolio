@@ -144,6 +144,6 @@ A cada push/PR, o workflow `.github/workflows/firebase-hosting.yml`:
   renderizada em branco via filtro CSS, integrada à barra de navegação.
 - A seção "Nosso trabalho" reaproveita os vídeos em `static/images/`
   (autoplay, mudo, em loop, com filtro preto e branco).
-- O formulário de contato abre o cliente de e-mail do usuário (mailto) com a
-  mensagem pré-preenchida endereçada a `peixotodavid.arq@gmail.com`.
+- O formulário de contato abre o WhatsApp com a mensagem pré-preenchida para
+  `(11) 99557-6565`.
 - Itens da lista de especialidades no hero direcionam para a seção "Serviços".
