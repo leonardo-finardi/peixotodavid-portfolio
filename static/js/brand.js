@@ -33,7 +33,7 @@
     btn.classList.toggle("hero-spec--active", isOpening);
 
     var kicker = document.getElementById("servicosKicker");
-    if (kicker) kicker.textContent = isOpening ? "— 05 especialidades" : "— 04 especialidades";
+    if (kicker) kicker.textContent = "— 05 especialidades";
 
     if (isOpening) {
       row.classList.add("is-visible");

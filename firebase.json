@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "portfolio-pd-d9c29",
     "public": "dist",
     "ignore": [
       "firebase.json",

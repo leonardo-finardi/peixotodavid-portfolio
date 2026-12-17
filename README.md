@@ -130,6 +130,10 @@ do deploy (o predeploy faz isso por você).
 Após o deploy, se o site parecer igual ao anterior, faça hard refresh
 (`Ctrl+Shift+R`) — CSS/JS em `/static/` ficam em cache longo no CDN.
 
+Se aparecer *"Assertion failed: resolving hosting target..."*, o `firebase.json`
+já define `"site": "portfolio-pd-d9c29"`. Rode `firebase login --reauth` e tente
+de novo — em versões recentes do CLI isso costuma ser sessão expirada.
+
 ### O que acontece no CI
 
 A cada push/PR, o workflow `.github/workflows/firebase-hosting.yml`:
